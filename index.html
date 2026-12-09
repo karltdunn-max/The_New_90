@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The New 90 | Explore the Human Body</title>
+<meta name="description" content="Explore a 3D human body, see how each organ works, learn the cancer facts and the habits linked to a longer, healthier life.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="in">
+    <a class="logo" href="index.html">The New <b>90</b></a>
+    <ul>
+      <li><a href="index.html" aria-current="page">Body</a></li>
+      <li><a href="foods.html">Foods</a></li>
+      <li><a href="supplements.html">Vitamins</a></li>
+      <li><a href="videos.html">Videos</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<div class="stage" id="stage">
+  <canvas id="gl" aria-label="Interactive 3D human body. Click an organ to learn about it."></canvas>
+  <div class="vig"></div>
+
+  <div class="intro" id="intro">
+    <div>
+      <div class="eyebrow">An interactive guide to your body</div>
+      <h1>The New <span>90</span></h1>
+      <p>Step inside. Watch a heart beat and lungs breathe, then learn what keeps each organ healthy for the long run.</p>
+      <button class="btn pri" id="enter">Enter the body</button>
+      <button class="btn" id="enter-tour">Take the guided tour</button>
+      <small>Drag to rotate. Scroll or pinch to zoom. Tap any organ.</small>
+    </div>
+  </div>
+
+  <div class="organs" id="organs"><h4>Choose a structure</h4></div>
+  <div class="hint">Drag to rotate · scroll to zoom · tap an organ</div>
+  <div class="tip" id="tip"></div>
+  <div class="cap" id="cap"></div>
+  <div class="ctrl">
+    <button id="b-reset">Whole body</button>
+    <button id="b-tour" aria-pressed="false">Guided tour</button>
+    <button id="b-skin" aria-pressed="true">Skin</button>
+    <button id="b-skel" aria-pressed="true">Skeleton</button>
+    <button id="b-org" aria-pressed="true">Organs</button>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</div>
+
+<section class="hero90">
+  <div class="in">
+    <div class="eyebrow">The idea</div>
+    <div class="num">90</div>
+    <p>In two large Harvard studies following more than 120,000 adults, people who kept five healthy habits had a projected life expectancy at age 50 of about 93 for women and about 88 for men. People with none of the habits had about 79 and 75.5.</p>
+    <div class="compare">
+      <div><b>93.1</b><span>women with all five habits</span></div>
+      <div><b>87.6</b><span>men with all five habits</span></div>
+      <div><b>79 / 75.5</b><span>women / men with none</span></div>
+    </div>
+    <p class="muted" style="font-size:.86rem">These are associations from observational studies. They show what is possible for groups of people, not a promise for any one person. The five habits: healthy diet, not smoking, 3.5+ hours of activity a week, moderate alcohol, and a healthy weight.</p>
+  </div>
+</section>
+
+<section class="blk" id="pillars">
+  <div class="in">
+    <div class="eyebrow">The eight pillars</div>
+    <h2 class="sec-h">How to give yourself the best shot at 90</h2>
+    <p class="sec-p">Each pillar is backed by large studies or major health organizations. Every organ in the 3D body has its own tips too.</p>
+    <div class="pillars" id="pillars"></div>
+  </div>
+</section>
+
+<section class="blk" id="more-cancers">
+  <div class="in">
+    <div class="eyebrow">Cancer at a glance</div>
+    <h2 class="sec-h">More cancers, same playbook</h2>
+    <p class="sec-p">Estimated US numbers for 2026 for cancers that are not a separate organ in the 3D body. Across all cancers, 5-year survival is now 70%, up from 49% in the mid-1970s, and cancer death rates are down 34% since the 1991 peak.</p>
+    <div class="tbl" id="others"></div>
+  </div>
+</section>
+
+<section class="blk">
+  <div class="in">
+    <div class="callout">
+      <div class="eyebrow">Keep going</div>
+      <h2 class="sec-h" style="margin:0">Turn it into a daily plan</h2>
+      <div class="cta3">
+        <a href="foods.html"><h3>Foods for every organ</h3><p>What to eat, what to limit, and the research behind it.</p></a>
+        <a href="supplements.html"><h3>Vitamins and supplements</h3><p>What the evidence supports, and what to skip.</p></a>
+        <a href="videos.html"><h3>Videos</h3><p>Trusted sources for prevention, explained visually.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" id="sources">
+  <div class="in">
+    <div class="eyebrow">Sources</div>
+    <h2 class="sec-h">Where the numbers come from</h2>
+    <ul class="src" id="sources-list"></ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in">
+    <div><b>The New 90</b> is for education only. It is not medical advice and does not replace a visit with your own clinician.</div>
+    <div>Reviewed and presented by Dr. [Your Name], [Practice Name]. Replace this line before publishing.</div>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="assets/body.js"></script>
+<script>
+(function(){
+  var P=document.getElementById('pillars');
+  PILLARS.forEach(function(p){var d=document.createElement('div');d.className='pillar';d.innerHTML='<div class="s">'+p.stat+'</div><h3>'+p.n+'</h3><p>'+p.note+'</p><em>'+p.src+'</em>';P.appendChild(d)});
+  var O=document.getElementById('others');
+  OTHER_CANCERS.forEach(function(c){var d=document.createElement('div');d.className='crow';
+    d.innerHTML='<h3>'+c.n+'</h3><div class="nums"><div><b>'+c.cases.toLocaleString('en-US')+'</b><span>new cases</span></div><div><b>'+c.deaths.toLocaleString('en-US')+'</b><span>deaths</span></div><div><b>'+c.surv+'%</b><span>5-yr survival</span></div></div><p>'+c.tip+'</p>';O.appendChild(d)});
+  var S=document.getElementById('sources-list');
+  SOURCES.forEach(function(s){var li=document.createElement('li');li.innerHTML='<a href="'+s.u+'" target="_blank" rel="noopener">'+s.t+'</a>';S.appendChild(li)});
+})();
+</script>
+</body>
+</html>
